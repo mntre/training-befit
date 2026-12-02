@@ -2,140 +2,220 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#FF6B00">
-    <title>BeFit Training - Charvin's Fitness Journey</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>BeFit Training - Charvin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         :root {
-            --primary-color: #FF6B00;
-            --secondary-color: #2C3E50;
-            --success-color: #27AE60;
-            --bg-color: #F8F9FA;
-            --text-color: #2C3E50;
-            --card-bg: #FFFFFF;
-            --border-radius: 12px;
-            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --primary: #FF6B00;
+            --primary-dark: #E65100;
+            --secondary: #2C3E50;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --info: #3B82F6;
+            --purple: #8B5CF6;
+            --pink: #EC4899;
+            --bg: #F8FAFC;
+            --text: #1E293B;
+            --text-light: #64748B;
+            --card: #FFFFFF;
+            --border: #E2E8F0;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius: 16px;
+            --radius-sm: 12px;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
             line-height: 1.6;
-            padding-bottom: 80px;
+            padding-bottom: 85px;
+            overflow-x: hidden;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Header */
         .header {
-            background: linear-gradient(135deg, #FF6B00 0%, #FF8C42 100%);
+            background: linear-gradient(135deg, #FF6B00 0%, #FF8C42 50%, #FFA066 100%);
             color: white;
-            padding: 20px;
-            text-align: center;
-            box-shadow: var(--shadow);
+            padding: 24px 20px 28px;
+            box-shadow: var(--shadow-lg);
             position: sticky;
             top: 0;
             z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            max-width: 480px;
+            margin: 0 auto;
         }
 
         .header h1 {
-            font-size: 1.5rem;
-            margin-bottom: 5px;
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: -0.02em;
         }
 
         .header p {
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 15px;
-        }
-
-        .nav-tabs {
-            display: flex;
-            gap: 10px;
-            margin: 15px 0;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-        }
-
-        .nav-tabs::-webkit-scrollbar {
-            display: none;
-        }
-
-        .tab-button {
-            flex: 0 0 auto;
-            padding: 12px 24px;
-            background: var(--card-bg);
-            border: 2px solid transparent;
-            border-radius: 25px;
-            cursor: pointer;
             font-size: 0.95rem;
-            font-weight: 600;
-            white-space: nowrap;
-            transition: all 0.3s ease;
-            box-shadow: var(--shadow);
+            opacity: 0.95;
+            font-weight: 500;
         }
 
-        .tab-button.active {
-            background: var(--primary-color);
-            color: white;
-            border-color: var(--primary-color);
+        /* Container */
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px;
         }
 
+        /* Tab Content */
         .tab-content {
             display: none;
+            animation: fadeIn 0.3s ease;
         }
 
         .tab-content.active {
             display: block;
-            animation: fadeIn 0.3s ease;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from { 
+                opacity: 0; 
+                transform: translateY(10px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
         }
 
+        /* Cards */
         .card {
-            background: var(--card-bg);
-            border-radius: var(--border-radius);
+            background: var(--card);
+            border-radius: var(--radius);
             padding: 20px;
-            margin-bottom: 15px;
+            margin-bottom: 16px;
             box-shadow: var(--shadow);
+            border: 1px solid var(--border);
         }
 
-        .card h2 {
-            color: var(--primary-color);
-            margin-bottom: 15px;
-            font-size: 1.3rem;
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 16px;
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
-        .card h3 {
-            color: var(--secondary-color);
-            margin: 20px 0 10px 0;
-            font-size: 1.1rem;
+        .card-title .emoji {
+            font-size: 1.5rem;
         }
 
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--purple) 0%, var(--pink) 100%);
+            color: white;
+            padding: 20px 16px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.95;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* Today's Workout Card */
+        .today-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-lg);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: none;
+        }
+
+        .today-card:active {
+            transform: scale(0.98);
+        }
+
+        .today-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .today-card p {
+            opacity: 0.95;
+            margin: 4px 0;
+            font-size: 0.95rem;
+        }
+
+        .today-card .emoji {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* Rest Day Card */
+        .rest-card {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+        }
+
+        /* Workout Day Card */
         .workout-day {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 15px;
-            border-radius: var(--border-radius);
-            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
             cursor: pointer;
-            transition: transform 0.2s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: var(--shadow);
         }
 
         .workout-day:active {
@@ -143,260 +223,382 @@
         }
 
         .workout-day h3 {
-            color: white;
-            margin: 0;
+            font-size: 1.15rem;
+            margin: 0 0 6px 0;
+            font-weight: 700;
         }
 
         .workout-day p {
-            margin: 5px 0 0 0;
+            margin: 0;
             opacity: 0.9;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
 
+        .workout-day .expand-icon {
+            float: right;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .workout-day.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Accordion */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .accordion-content.active {
+            max-height: 5000px;
+        }
+
+        /* Exercise Card */
         .exercise {
-            background: #F0F4F8;
-            padding: 12px;
-            margin: 10px 0;
-            border-radius: 8px;
-            border-left: 4px solid var(--primary-color);
+            background: var(--bg);
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: var(--radius-sm);
+            border-left: 4px solid var(--primary);
+        }
+
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
         }
 
         .exercise strong {
-            color: var(--primary-color);
+            color: var(--primary);
+            font-size: 1.05rem;
+            font-weight: 700;
             display: block;
-            margin-bottom: 5px;
+        }
+
+        .weight-badge {
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            white-space: nowrap;
         }
 
         .exercise ul {
             margin-left: 20px;
             font-size: 0.9rem;
+            color: var(--text-light);
         }
 
-        .meal-card {
-            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-            color: white;
-            padding: 15px;
-            border-radius: var(--border-radius);
-            margin-bottom: 15px;
+        .exercise li {
+            margin: 6px 0;
         }
 
-        .meal-card h3 {
-            color: white;
-            margin: 0 0 10px 0;
-        }
-
-        .meal-option {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 10px;
+        .weight-guide {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border-left: 4px solid var(--warning);
+            padding: 12px;
             border-radius: 8px;
-            margin: 10px 0;
-            backdrop-filter: blur(10px);
-        }
-
-        .macros {
-            background: rgba(255, 255, 255, 0.3);
-            padding: 8px;
-            border-radius: 6px;
-            margin-top: 8px;
+            margin-top: 10px;
             font-size: 0.85rem;
         }
 
-        .info-box {
-            background: #E3F2FD;
-            border-left: 4px solid #2196F3;
-            padding: 15px;
-            margin: 15px 0;
+        .weight-guide strong {
+            color: var(--warning);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Meal Cards */
+        .meal-card {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            padding: 20px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .meal-card h3 {
+            font-size: 1.1rem;
+            margin: 0 0 12px 0;
+            font-weight: 700;
+        }
+
+        .meal-option {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 14px;
+            border-radius: 10px;
+            margin: 10px 0;
+            backdrop-filter: blur(10px);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .meal-option strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .macros {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 8px 12px;
             border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Post-workout special */
+        .meal-card.post-workout {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        /* Info Boxes */
+        .info-box {
+            background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+            border-left: 4px solid var(--info);
+            padding: 16px;
+            margin: 16px 0;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .info-box strong {
+            color: var(--info);
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1rem;
         }
 
         .success-box {
-            background: #E8F5E9;
-            border-left: 4px solid #4CAF50;
-            padding: 15px;
-            margin: 15px 0;
-            border-radius: 8px;
+            background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+            border-left: 4px solid var(--success);
+        }
+
+        .success-box strong {
+            color: var(--success);
         }
 
         .warning-box {
-            background: #FFF3E0;
-            border-left: 4px solid #FF9800;
-            padding: 15px;
-            margin: 15px 0;
-            border-radius: 8px;
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border-left: 4px solid var(--warning);
         }
 
+        .warning-box strong {
+            color: var(--warning);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            background: var(--border);
+            height: 36px;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(255, 107, 0, 0.3);
+        }
+
+        /* Checklist */
         .checklist {
             list-style: none;
             padding: 0;
         }
 
         .checklist li {
-            padding: 10px;
-            margin: 5px 0;
-            background: #F0F4F8;
-            border-radius: 8px;
+            padding: 14px 16px;
+            margin: 8px 0;
+            background: var(--card);
+            border-radius: var(--radius-sm);
             cursor: pointer;
-            transition: background 0.2s ease;
+            transition: all 0.2s ease;
+            border: 2px solid var(--border);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .checklist li:active {
+            transform: scale(0.98);
         }
 
         .checklist li:before {
-            content: "☐ ";
-            color: var(--primary-color);
+            content: "☐";
+            color: var(--text-light);
+            font-size: 1.5rem;
             font-weight: bold;
-            margin-right: 10px;
         }
 
         .checklist li.checked {
-            background: #E8F5E9;
-            text-decoration: line-through;
-            opacity: 0.7;
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
         }
 
         .checklist li.checked:before {
-            content: "☑ ";
-            color: var(--success-color);
+            content: "✓";
+            color: white;
         }
 
-        .stats-grid {
+        /* Food Grid */
+        .food-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            grid-template-columns: repeat(2, 1fr);
             gap: 10px;
-            margin: 15px 0;
+            margin: 16px 0;
         }
 
-        .stat-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 15px;
-            border-radius: var(--border-radius);
+        .food-item {
+            background: var(--card);
+            padding: 16px 12px;
+            border-radius: var(--radius-sm);
             text-align: center;
-        }
-
-        .stat-value {
-            font-size: 2rem;
-            font-weight: bold;
-            display: block;
-        }
-
-        .stat-label {
             font-size: 0.85rem;
-            opacity: 0.9;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow-sm);
         }
 
-        .progress-bar {
-            background: #E0E0E0;
-            height: 30px;
-            border-radius: 15px;
-            overflow: hidden;
-            margin: 15px 0;
+        .food-item .emoji {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 8px;
         }
 
-        .progress-fill {
-            background: linear-gradient(90deg, var(--primary-color), var(--success-color));
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            font-size: 0.9rem;
-            transition: width 0.5s ease;
+        .food-item strong {
+            display: block;
+            margin-bottom: 2px;
+            color: var(--text);
         }
 
+        .food-item small {
+            color: var(--text-light);
+            font-size: 0.75rem;
+        }
+
+        /* Bottom Nav */
         .bottom-nav {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
-            background: white;
+            background: var(--card);
             display: flex;
             justify-content: space-around;
-            padding: 10px 0;
-            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
             z-index: 100;
+            border-top: 1px solid var(--border);
         }
 
         .nav-item {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 5px;
-            padding: 5px 15px;
+            gap: 4px;
+            padding: 8px 12px;
             cursor: pointer;
-            color: #757575;
-            font-size: 0.75rem;
-            transition: color 0.2s ease;
+            color: var(--text-light);
+            font-size: 0.7rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border-radius: 12px;
+            min-width: 60px;
+        }
+
+        .nav-item:active {
+            transform: scale(0.95);
         }
 
         .nav-item.active {
-            color: var(--primary-color);
+            color: var(--primary);
         }
 
         .nav-icon {
             font-size: 1.5rem;
+            transition: transform 0.2s ease;
         }
 
-        .accordion-content {
-            display: none;
-            padding-top: 15px;
+        .nav-item.active .nav-icon {
+            transform: scale(1.1);
         }
 
-        .accordion-content.active {
-            display: block;
+        /* Section Headers */
+        .section-header {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-light);
+            margin: 24px 0 12px 0;
         }
 
-        .protein-list, .food-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 10px;
-            margin: 15px 0;
-        }
-
-        .food-item {
-            background: #F0F4F8;
-            padding: 10px;
-            border-radius: 8px;
-            text-align: center;
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 768px) {
+        /* Responsive adjustments */
+        @media (max-width: 380px) {
             .header h1 {
-                font-size: 1.2rem;
-            }
-            
-            .tab-button {
-                padding: 10px 18px;
-                font-size: 0.85rem;
-            }
-
-            .card {
-                padding: 15px;
-            }
-
-            .stat-card {
-                padding: 12px;
-            }
-
-            .stat-value {
                 font-size: 1.5rem;
             }
+            
+            .stat-value {
+                font-size: 1.75rem;
+            }
+
+            .food-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Pull to refresh hint */
+        @media (hover: none) {
+            body {
+                overscroll-behavior-y: contain;
+            }
+        }
+
+        /* Loading animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
         }
     </style>
 </head>
 <body>
     <div class="header">
-        <h1>💪 BeFit Training Program</h1>
-        <p>Charvin's Fitness Journey - 23M</p>
+        <div class="header-content">
+            <h1>💪 BeFit Training</h1>
+            <p>Charvin's Fitness Journey • 23M</p>
+        </div>
     </div>
 
     <div class="container">
-        <!-- Home/Dashboard Tab -->
+        <!-- HOME TAB -->
         <div id="home-tab" class="tab-content active">
-            <div class="card">
-                <h2>🎯 Today's Focus</h2>
-                <div id="today-workout"></div>
-            </div>
+            <div id="today-workout-container"></div>
 
             <div class="stats-grid">
                 <div class="stat-card">
@@ -407,291 +609,471 @@
                     <span class="stat-value">5</span>
                     <span class="stat-label">Days/Week</span>
                 </div>
-                <div class="stat-card">
-                    <span class="stat-value">60-75</span>
-                    <span class="stat-label">Min/Session</span>
-                </div>
             </div>
 
             <div class="card">
-                <h2>📊 Weekly Progress</h2>
-                <div class="progress-bar">
-                    <div class="progress-fill" id="weekly-progress" style="width: 0%">0%</div>
+                <h2 class="card-title"><span class="emoji">📊</span> Weekly Progress</h2>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="weekly-progress" style="width: 0%">0%</div>
+                    </div>
                 </div>
                 <ul class="checklist" id="weekly-checklist">
-                    <li data-day="monday">Monday - Upper Body ✓</li>
-                    <li data-day="tuesday">Tuesday - Lower Body ✓</li>
-                    <li data-day="wednesday">Wednesday - Cardio ✓</li>
-                    <li data-day="thursday">Thursday - Full Body ✓</li>
-                    <li data-day="friday">Friday - Upper Body ✓</li>
+                    <li data-day="monday">Monday - Upper Body</li>
+                    <li data-day="tuesday">Tuesday - Lower Body</li>
+                    <li data-day="wednesday">Wednesday - Cardio</li>
+                    <li data-day="thursday">Thursday - Full Body</li>
+                    <li data-day="friday">Friday - Upper Body</li>
                 </ul>
             </div>
 
             <div class="info-box">
-                <strong>💡 Beginner Tips:</strong>
-                <ul style="margin-left: 20px; margin-top: 10px;">
-                    <li>Start with lighter weights - focus on form!</li>
+                <strong>💡 Beginner Tips</strong>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li>Start LIGHT - Focus on form first!</li>
                     <li>Ask BeFit staff for equipment demos</li>
-                    <li>Soreness is normal (DOMS peaks day 2-3)</li>
-                    <li>Hydrate: 3-4 liters of water daily</li>
+                    <li>Soreness is normal (peaks day 2-3)</li>
+                    <li>Drink 3-4L water daily</li>
                 </ul>
             </div>
         </div>
 
-        <!-- Workout Tab -->
+        <!-- WORKOUT TAB -->
         <div id="workout-tab" class="tab-content">
             <div class="card">
-                <h2>🏋️ Training Schedule</h2>
-                <p><strong>Program:</strong> 12-Week Beginner Transformation</p>
-                <p><strong>Phase:</strong> Foundation (Weeks 1-4)</p>
+                <h2 class="card-title"><span class="emoji">🏋️</span> Training Schedule</h2>
+                <p style="color: var(--text-light); margin-bottom: 20px;"><strong>Phase:</strong> Foundation (Weeks 1-4) • <strong>Focus:</strong> Learning proper form</p>
 
-                <div class="workout-day" onclick="toggleAccordion('monday')">
-                    <h3>MONDAY - Upper Body + Light Cardio</h3>
+                <!-- MONDAY -->
+                <div class="workout-day" onclick="toggleWorkout('monday')">
+                    <span class="expand-icon">▼</span>
+                    <h3>MONDAY - Upper Body</h3>
                     <p>6 exercises • 60-70 minutes</p>
                 </div>
                 <div id="monday" class="accordion-content">
-                    <div class="info-box">
-                        <strong>Warm-up (10 min):</strong> 5 min treadmill, arm circles, stretching
+                    <div class="info-box" style="margin-top: 12px;">
+                        <strong>🔥 Warm-up (10 min)</strong>
+                        5 min treadmill • Arm circles • Shoulder rolls • Light stretching
                     </div>
+
                     <div class="exercise">
-                        <strong>1. Chest Press Machine</strong>
+                        <div class="exercise-header">
+                            <strong>1. Chest Press Machine</strong>
+                            <span class="weight-badge">15-25 kg</span>
+                        </div>
                         <ul>
-                            <li>3 sets × 10-12 reps</li>
-                            <li>Focus on controlled movement</li>
+                            <li><strong>3 sets × 10-12 reps</strong></li>
+                            <li>Adjust seat so handles are chest level</li>
+                            <li>Push forward, squeeze chest at top</li>
+                            <li>Control the return - don't let it slam</li>
+                            <li>Rest: 60-90 seconds</li>
+                        </ul>
+                        <div class="weight-guide">
+                            <strong>How to pick weight:</strong>
+                            Start with the lightest weight. If you can do 15+ reps easily, add 5kg. Last 2 reps should be challenging but doable.
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <div class="exercise-header">
+                            <strong>2. Lat Pull-Down</strong>
+                            <span class="weight-badge">20-30 kg</span>
+                        </div>
+                        <ul>
+                            <li><strong>3 sets × 10-12 reps</strong></li>
+                            <li>Grip bar slightly wider than shoulders</li>
+                            <li>Pull bar down to upper chest</li>
+                            <li>Squeeze shoulder blades together</li>
                             <li>Rest: 60-90 seconds</li>
                         </ul>
                     </div>
+
                     <div class="exercise">
-                        <strong>2. Lat Pull-Down Machine</strong>
+                        <div class="exercise-header">
+                            <strong>3. Shoulder Press Machine</strong>
+                            <span class="weight-badge">10-20 kg</span>
+                        </div>
                         <ul>
-                            <li>3 sets × 10-12 reps</li>
-                            <li>Pull bar to upper chest</li>
+                            <li><strong>3 sets × 10-12 reps</strong></li>
+                            <li>Push handles straight up</li>
+                            <li>Don't lock elbows completely</li>
+                            <li>Control the descent</li>
                             <li>Rest: 60-90 seconds</li>
                         </ul>
                     </div>
+
                     <div class="exercise">
-                        <strong>3. Shoulder Press Machine</strong>
+                        <div class="exercise-header">
+                            <strong>4. Seated Cable Row</strong>
+                            <span class="weight-badge">20-30 kg</span>
+                        </div>
                         <ul>
-                            <li>3 sets × 10-12 reps</li>
-                            <li>Push overhead, don't lock elbows</li>
+                            <li><strong>3 sets × 10-12 reps</strong></li>
+                            <li>Pull handle to lower chest/belly</li>
+                            <li>Keep back straight</li>
+                            <li>Squeeze shoulder blades</li>
                             <li>Rest: 60-90 seconds</li>
                         </ul>
                     </div>
+
                     <div class="exercise">
-                        <strong>4. Seated Cable Row</strong>
+                        <div class="exercise-header">
+                            <strong>5. Dumbbell Bicep Curls</strong>
+                            <span class="weight-badge">5-10 kg</span>
+                        </div>
                         <ul>
-                            <li>3 sets × 10-12 reps</li>
-                            <li>Pull to lower chest, squeeze shoulder blades</li>
-                            <li>Rest: 60-90 seconds</li>
+                            <li><strong>3 sets × 12-15 reps</strong></li>
+                            <li>Keep elbows at your sides</li>
+                            <li>Curl weight up slowly</li>
+                            <li>Lower with control</li>
+                            <li>Rest: 45-60 seconds</li>
                         </ul>
+                        <div class="weight-guide">
+                            <strong>Dumbbell tip:</strong>
+                            Start with 5kg each hand. Can you do 15 reps with good form? Try 7.5kg or 10kg next set.
+                        </div>
                     </div>
+
                     <div class="exercise">
-                        <strong>5. Dumbbell Bicep Curls</strong>
+                        <div class="exercise-header">
+                            <strong>6. Tricep Pushdown (Cable)</strong>
+                            <span class="weight-badge">15-25 kg</span>
+                        </div>
                         <ul>
-                            <li>3 sets × 12-15 reps</li>
-                            <li>Keep elbows stationary</li>
+                            <li><strong>3 sets × 12-15 reps</strong></li>
+                            <li>Keep elbows tucked to sides</li>
+                            <li>Push down until arms straight</li>
+                            <li>Control the return</li>
                             <li>Rest: 45-60 seconds</li>
                         </ul>
                     </div>
-                    <div class="exercise">
-                        <strong>6. Tricep Pushdown (Cable)</strong>
-                        <ul>
-                            <li>3 sets × 12-15 reps</li>
-                            <li>Keep elbows tucked</li>
-                            <li>Rest: 45-60 seconds</li>
-                        </ul>
-                    </div>
+
                     <div class="success-box">
-                        <strong>Cardio Finisher:</strong> 10 min treadmill/bike • <strong>Cool-down:</strong> 5 min stretching
+                        <strong>✅ Finish Strong</strong>
+                        <strong>Cardio:</strong> 10 min treadmill/bike (moderate pace)<br>
+                        <strong>Cool-down:</strong> 5 min stretching
                     </div>
                 </div>
 
-                <div class="workout-day" onclick="toggleAccordion('tuesday')">
-                    <h3>TUESDAY - Lower Body + Core</h3>
-                    <p>6 exercises + core circuit • 60-70 minutes</p>
+                <!-- TUESDAY -->
+                <div class="workout-day" onclick="toggleWorkout('tuesday')">
+                    <span class="expand-icon">▼</span>
+                    <h3>TUESDAY - Lower Body</h3>
+                    <p>6 exercises + core • 60-70 minutes</p>
                 </div>
                 <div id="tuesday" class="accordion-content">
-                    <div class="info-box">
-                        <strong>Warm-up (10 min):</strong> 5 min cycling, bodyweight squats, leg swings
+                    <div class="info-box" style="margin-top: 12px;">
+                        <strong>🔥 Warm-up (10 min)</strong>
+                        5 min cycling • Bodyweight squats (2×10) • Leg swings
                     </div>
+
                     <div class="exercise">
-                        <strong>1. Leg Press Machine</strong>
+                        <div class="exercise-header">
+                            <strong>1. Leg Press Machine</strong>
+                            <span class="weight-badge">40-60 kg</span>
+                        </div>
                         <ul>
-                            <li>3 sets × 12-15 reps</li>
-                            <li>Feet shoulder-width, push through heels</li>
+                            <li><strong>3 sets × 12-15 reps</strong></li>
+                            <li>Feet shoulder-width apart on platform</li>
+                            <li>Push through heels, not toes</li>
+                            <li>Don't lock knees at top</li>
                             <li>Rest: 90 seconds</li>
                         </ul>
+                        <div class="weight-guide">
+                            <strong>Leg press tip:</strong>
+                            Leg press weight feels lighter than it is. Start conservative - you can always add more next set!
+                        </div>
                     </div>
+
                     <div class="exercise">
-                        <strong>2. Leg Extension Machine</strong>
+                        <div class="exercise-header">
+                            <strong>2. Leg Extension</strong>
+                            <span class="weight-badge">15-25 kg</span>
+                        </div>
                         <ul>
-                            <li>3 sets × 12-15 reps</li>
-                            <li>Squeeze quads at top</li>
+                            <li><strong>3 sets × 12-15 reps</strong></li>
+                            <li>Adjust pad to sit on ankles</li>
+                            <li>Lift legs up, squeeze quads at top</li>
+                            <li>Lower with control</li>
                             <li>Rest: 60 seconds</li>
                         </ul>
                     </div>
+
                     <div class="exercise">
-                        <strong>3. Leg Curl Machine</strong>
+                        <div class="exercise-header">
+                            <strong>3. Leg Curl (Hamstrings)</strong>
+                            <span class="weight-badge">15-25 kg</span>
+                        </div>
                         <ul>
-                            <li>3 sets × 12-15 reps</li>
-                            <li>Curl heels to glutes</li>
+                            <li><strong>3 sets × 12-15 reps</strong></li>
+                            <li>Lie face down (or seated version)</li>
+                            <li>Curl heels toward glutes</li>
+                            <li>Squeeze hamstrings at top</li>
                             <li>Rest: 60 seconds</li>
                         </ul>
                     </div>
+
                     <div class="exercise">
-                        <strong>4. Calf Raise Machine</strong>
+                        <div class="exercise-header">
+                            <strong>4. Calf Raise Machine</strong>
+                            <span class="weight-badge">30-50 kg</span>
+                        </div>
                         <ul>
-                            <li>3 sets × 15-20 reps</li>
-                            <li>Full range of motion</li>
+                            <li><strong>3 sets × 15-20 reps</strong></li>
+                            <li>Balls of feet on platform</li>
+                            <li>Raise up on toes (full range)</li>
+                            <li>Pause at top</li>
                             <li>Rest: 45 seconds</li>
                         </ul>
                     </div>
+
                     <div class="exercise">
-                        <strong>5. Hip Abductor Machine</strong>
+                        <div class="exercise-header">
+                            <strong>5. Hip Abductor</strong>
+                            <span class="weight-badge">20-35 kg</span>
+                        </div>
                         <ul>
-                            <li>3 sets × 15 reps</li>
+                            <li><strong>3 sets × 15 reps</strong></li>
                             <li>Push legs outward</li>
+                            <li>Control the movement</li>
                             <li>Rest: 45 seconds</li>
                         </ul>
                     </div>
+
                     <div class="exercise">
-                        <strong>6. Hip Adductor Machine</strong>
+                        <div class="exercise-header">
+                            <strong>6. Hip Adductor</strong>
+                            <span class="weight-badge">20-35 kg</span>
+                        </div>
                         <ul>
-                            <li>3 sets × 15 reps</li>
+                            <li><strong>3 sets × 15 reps</strong></li>
                             <li>Bring legs together</li>
+                            <li>Squeeze inner thighs</li>
                             <li>Rest: 45 seconds</li>
                         </ul>
                     </div>
+
                     <div class="success-box">
-                        <strong>Core Circuit (3 rounds):</strong> Plank 30s • Crunches 15 reps • Russian Twists 20 reps • Rest 60s between rounds
+                        <strong>💪 Core Circuit (3 rounds)</strong>
+                        • Plank: 30 seconds<br>
+                        • Crunches: 15 reps<br>
+                        • Russian Twists: 20 reps (10 each side)<br>
+                        • Rest: 60 seconds between rounds
                     </div>
                 </div>
 
-                <div class="workout-day" onclick="toggleAccordion('wednesday')">
-                    <h3>WEDNESDAY - Cardio & Conditioning</h3>
+                <!-- WEDNESDAY -->
+                <div class="workout-day" onclick="toggleWorkout('wednesday')">
+                    <span class="expand-icon">▼</span>
+                    <h3>WEDNESDAY - Cardio Day</h3>
                     <p>40-45 min cardio + core • 60 minutes</p>
                 </div>
                 <div id="wednesday" class="accordion-content">
-                    <div class="info-box">
-                        <strong>Interval Training (Beginner-Friendly):</strong>
-                        <ul style="margin-left: 20px; margin-top: 10px;">
+                    <div class="info-box" style="margin-top: 12px;">
+                        <strong>🏃 Interval Training (Beginner-Friendly)</strong>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
                             <li>5 min warm-up: Easy pace</li>
                             <li>20 min intervals: 2 min moderate, 1 min easy (repeat 6-7x)</li>
                             <li>5 min cool-down: Easy pace</li>
                         </ul>
                     </div>
+
                     <div class="success-box">
-                        <strong>Choose Your Cardio:</strong>
-                        <div style="margin-top: 10px;">
-                            • Treadmill (walking/jogging)<br>
-                            • Stationary Bike<br>
-                            • Elliptical<br>
-                            • Rowing Machine<br>
-                            • OR Mix 2-3 machines (15 min each)
-                        </div>
+                        <strong>Choose Your Cardio Machine:</strong>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li>🏃 Treadmill (walking/light jogging)</li>
+                            <li>🚴 Stationary Bike</li>
+                            <li>⚡ Elliptical</li>
+                            <li>🚣 Rowing Machine</li>
+                            <li>OR Mix 2-3 machines (15 min each)</li>
+                        </ul>
                     </div>
+
+                    <div class="warning-box">
+                        <strong>💡 Moderate Pace Means:</strong>
+                        You can talk but sentences are broken. Breathing harder but not gasping. Heart rate elevated but comfortable.
+                    </div>
+
                     <div class="exercise">
                         <strong>Core & Flexibility (15 min)</strong>
                         <ul>
                             <li>Plank variations: 3 sets × 30-40s</li>
                             <li>Bird dogs: 3 sets × 10 each side</li>
                             <li>Dead bugs: 3 sets × 10 reps</li>
-                            <li>Full body stretching</li>
+                            <li>Full body stretching: 5 min</li>
                         </ul>
                     </div>
                 </div>
 
-                <div class="workout-day" onclick="toggleAccordion('thursday')">
-                    <h3>THURSDAY - Full Body Strength</h3>
+                <!-- THURSDAY -->
+                <div class="workout-day" onclick="toggleWorkout('thursday')">
+                    <span class="expand-icon">▼</span>
+                    <h3>THURSDAY - Full Body</h3>
                     <p>7 exercises • 60-70 minutes</p>
                 </div>
                 <div id="thursday" class="accordion-content">
-                    <div class="info-box">
-                        <strong>Warm-up (10 min):</strong> 5 min light cardio, dynamic stretching
+                    <div class="info-box" style="margin-top: 12px;">
+                        <strong>🔥 Warm-up (10 min)</strong>
+                        5 min light cardio • Dynamic stretching
                     </div>
+
                     <div class="exercise">
-                        <strong>1. Chest Press Machine</strong>
+                        <div class="exercise-header">
+                            <strong>1. Chest Press</strong>
+                            <span class="weight-badge">15-25 kg</span>
+                        </div>
                         <ul><li>3 sets × 10-12 reps • Rest: 60-90s</li></ul>
                     </div>
+
                     <div class="exercise">
-                        <strong>2. Leg Press Machine</strong>
+                        <div class="exercise-header">
+                            <strong>2. Leg Press</strong>
+                            <span class="weight-badge">40-60 kg</span>
+                        </div>
                         <ul><li>3 sets × 12-15 reps • Rest: 90s</li></ul>
                     </div>
+
                     <div class="exercise">
-                        <strong>3. Lat Pull-Down</strong>
+                        <div class="exercise-header">
+                            <strong>3. Lat Pull-Down</strong>
+                            <span class="weight-badge">20-30 kg</span>
+                        </div>
                         <ul><li>3 sets × 10-12 reps • Rest: 60-90s</li></ul>
                     </div>
+
                     <div class="exercise">
-                        <strong>4. Leg Curl Machine</strong>
+                        <div class="exercise-header">
+                            <strong>4. Leg Curl</strong>
+                            <span class="weight-badge">15-25 kg</span>
+                        </div>
                         <ul><li>3 sets × 12-15 reps • Rest: 60s</li></ul>
                     </div>
+
                     <div class="exercise">
-                        <strong>5. Dumbbell Shoulder Press</strong>
+                        <div class="exercise-header">
+                            <strong>5. Dumbbell Shoulder Press</strong>
+                            <span class="weight-badge">5-10 kg</span>
+                        </div>
                         <ul><li>3 sets × 10-12 reps • Rest: 60-90s</li></ul>
                     </div>
+
                     <div class="exercise">
-                        <strong>6. Cable Wood Chops</strong>
-                        <ul><li>3 sets × 12 reps each side • Rest: 45s</li></ul>
+                        <div class="exercise-header">
+                            <strong>6. Dumbbell Goblet Squats</strong>
+                            <span class="weight-badge">10-15 kg</span>
+                        </div>
+                        <ul>
+                            <li>3 sets × 12-15 reps</li>
+                            <li>Hold dumbbell at chest</li>
+                            <li>Squat down, keep chest up</li>
+                        </ul>
                     </div>
-                    <div class="exercise">
-                        <strong>7. Dumbbell Goblet Squats</strong>
-                        <ul><li>3 sets × 12-15 reps • Rest: 60s</li></ul>
+
+                    <div class="success-box">
+                        <strong>✅ Cool-down:</strong> 5 min stretching
                     </div>
                 </div>
 
-                <div class="workout-day" onclick="toggleAccordion('friday')">
-                    <h3>FRIDAY - Upper Body + Core + Cardio</h3>
-                    <p>6 exercises + core + 15 min cardio • 70-75 minutes</p>
+                <!-- FRIDAY -->
+                <div class="workout-day" onclick="toggleWorkout('friday')">
+                    <span class="expand-icon">▼</span>
+                    <h3>FRIDAY - Upper Body</h3>
+                    <p>6 exercises + core + cardio • 70-75 min</p>
                 </div>
                 <div id="friday" class="accordion-content">
-                    <div class="info-box">
-                        <strong>Warm-up (10 min):</strong> 5 min light cardio, upper body stretches
+                    <div class="info-box" style="margin-top: 12px;">
+                        <strong>🔥 Warm-up (10 min)</strong>
+                        5 min light cardio • Upper body stretches
                     </div>
+
                     <div class="exercise">
-                        <strong>1. Incline Chest Press Machine</strong>
+                        <div class="exercise-header">
+                            <strong>1. Incline Chest Press</strong>
+                            <span class="weight-badge">15-25 kg</span>
+                        </div>
                         <ul><li>3 sets × 10-12 reps • Rest: 60-90s</li></ul>
                     </div>
+
                     <div class="exercise">
-                        <strong>2. Cable Face Pulls</strong>
-                        <ul><li>3 sets × 15 reps • Rest: 45s</li></ul>
+                        <div class="exercise-header">
+                            <strong>2. Cable Face Pulls</strong>
+                            <span class="weight-badge">10-15 kg</span>
+                        </div>
+                        <ul>
+                            <li>3 sets × 15 reps</li>
+                            <li>Pull to face level, spread hands apart</li>
+                            <li>Great for shoulder health!</li>
+                        </ul>
                     </div>
+
                     <div class="exercise">
-                        <strong>3. Dumbbell Rows</strong>
+                        <div class="exercise-header">
+                            <strong>3. Dumbbell Rows</strong>
+                            <span class="weight-badge">10-15 kg</span>
+                        </div>
                         <ul><li>3 sets × 12 reps each arm • Rest: 60s</li></ul>
                     </div>
+
                     <div class="exercise">
-                        <strong>4. Lateral Raises</strong>
+                        <div class="exercise-header">
+                            <strong>4. Lateral Raises</strong>
+                            <span class="weight-badge">3-7 kg</span>
+                        </div>
+                        <ul>
+                            <li>3 sets × 12-15 reps</li>
+                            <li>Raise to shoulder height</li>
+                            <li>Go LIGHT - shoulders are small muscles!</li>
+                        </ul>
+                    </div>
+
+                    <div class="exercise">
+                        <div class="exercise-header">
+                            <strong>5. Hammer Curls</strong>
+                            <span class="weight-badge">5-10 kg</span>
+                        </div>
                         <ul><li>3 sets × 12-15 reps • Rest: 45s</li></ul>
                     </div>
+
                     <div class="exercise">
-                        <strong>5. Hammer Curls</strong>
+                        <div class="exercise-header">
+                            <strong>6. Overhead Tricep Extension</strong>
+                            <span class="weight-badge">15-25 kg</span>
+                        </div>
                         <ul><li>3 sets × 12-15 reps • Rest: 45s</li></ul>
                     </div>
-                    <div class="exercise">
-                        <strong>6. Overhead Tricep Extension</strong>
-                        <ul><li>3 sets × 12-15 reps • Rest: 45s</li></ul>
-                    </div>
+
                     <div class="success-box">
-                        <strong>Core Circuit (3 rounds):</strong> Mountain Climbers 20 • Leg Raises 12 • Bicycle Crunches 20<br>
-                        <strong>Cardio Finisher:</strong> 15 min steady-state (any machine)
+                        <strong>💪 Core Circuit (3 rounds):</strong><br>
+                        Mountain Climbers: 20 • Leg Raises: 12 • Bicycle Crunches: 20<br><br>
+                        <strong>🏃 Cardio Finisher:</strong> 15 min steady-state (any machine)
                     </div>
                 </div>
             </div>
 
             <div class="warning-box">
-                <strong>⚠️ Weekend = REST!</strong><br>
-                Your muscles grow during recovery. Saturday & Sunday are rest days (optional light walking/stretching okay).
+                <strong>📅 Weekend = REST!</strong><br>
+                Your muscles grow during recovery. Saturday & Sunday are rest days. Optional: light walking or stretching.
+            </div>
+
+            <div class="info-box">
+                <strong>⚖️ Weight Selection Guide</strong>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li><strong>Too light:</strong> Can do 20+ reps easily</li>
+                    <li><strong>Perfect:</strong> Last 2-3 reps are challenging</li>
+                    <li><strong>Too heavy:</strong> Can't complete 8 reps with good form</li>
+                    <li><strong>Progression:</strong> Same weight feels easier? Add 2.5-5kg next time!</li>
+                </ul>
             </div>
         </div>
 
-        <!-- Nutrition Tab -->
+        <!-- NUTRITION TAB -->
         <div id="nutrition-tab" class="tab-content">
             <div class="card">
-                <h2>🍽️ Daily Nutrition Targets</h2>
+                <h2 class="card-title"><span class="emoji">🎯</span> Daily Targets</h2>
                 <div class="stats-grid">
                     <div class="stat-card">
                         <span class="stat-value">2,500</span>
-                        <span class="stat-label">Calories/Day</span>
+                        <span class="stat-label">Calories</span>
                     </div>
                     <div class="stat-card">
                         <span class="stat-value">160g</span>
@@ -708,124 +1090,128 @@
                 </div>
             </div>
 
-            <div class="card">
-                <h2>📅 Daily Meal Schedule</h2>
-                
-                <div class="meal-card">
-                    <h3>7:00 AM - BREAKFAST</h3>
-                    <div class="meal-option">
-                        <strong>Option A - Traditional:</strong><br>
-                        • 3 eggs (scrambled/boiled)<br>
-                        • 1.5 cups rice<br>
-                        • 1 banana<br>
-                        • Coffee/tea
-                        <div class="macros">~550 cal | 30g protein | 65g carbs | 18g fat</div>
-                    </div>
-                    <div class="meal-option">
-                        <strong>Option B - Quick:</strong><br>
-                        • 2 cups oatmeal + milk<br>
-                        • 2 tbsp peanut butter<br>
-                        • 1 banana sliced<br>
-                        • Optional: protein powder
-                    </div>
-                </div>
+            <h3 class="section-header">📅 Daily Meal Schedule</h3>
 
-                <div class="meal-card">
-                    <h3>10:00 AM - SNACK</h3>
-                    <div class="meal-option">
-                        • 1 cup yogurt<br>
-                        • 20-25 pieces nuts (cashews/almonds)<br>
-                        OR<br>
-                        • Protein shake + 1 fruit
-                        <div class="macros">~300 cal | 20g protein | 25g carbs | 12g fat</div>
-                    </div>
-                </div>
-
-                <div class="meal-card">
-                    <h3>12:30 PM - LUNCH (Biggest Meal)</h3>
-                    <div class="meal-option">
-                        <strong>Filipino Style:</strong><br>
-                        • 1.5-2 cups rice<br>
-                        • 150-200g grilled chicken/fish<br>
-                        • 1 cup vegetables (kangkong, sitaw)<br>
-                        • 1 piece fruit
-                        <div class="macros">~700 cal | 55g protein | 85g carbs | 15g fat</div>
-                    </div>
-                </div>
-
-                <div class="meal-card">
-                    <h3>3:30 PM - PRE-WORKOUT</h3>
-                    <div class="meal-option">
-                        • 2 pandesal + peanut butter<br>
-                        • 1 banana<br>
-                        OR<br>
-                        • 1 cup rice + 1-2 eggs
-                        <div class="macros">~350 cal | 12g protein | 55g carbs | 10g fat</div>
-                    </div>
-                </div>
-
-                <div class="meal-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-                    <h3>6:30 PM - POST-WORKOUT ⚡</h3>
-                    <div class="meal-option">
-                        <strong>CRUCIAL - Within 1 hour!</strong><br>
-                        • Protein shake (25-30g)<br>
-                        • 1-2 bananas<br>
-                        OR<br>
-                        • Full meal: Rice + protein + veggies
-                        <div class="macros">~350 cal | 30g protein | 50g carbs | 5g fat</div>
-                    </div>
-                </div>
-
-                <div class="meal-card">
-                    <h3>8:30 PM - DINNER</h3>
-                    <div class="meal-option">
-                        • 1-1.5 cups rice<br>
-                        • 150g protein (chicken/fish/meat)<br>
-                        • 1 cup vegetables<br>
-                        • Optional: light soup
-                        <div class="macros">~600 cal | 45g protein | 65g carbs | 18g fat</div>
-                    </div>
-                </div>
-
-                <div class="meal-card">
-                    <h3>10:00 PM - BEFORE BED (Optional)</h3>
-                    <div class="meal-option">
-                        • 1 cup yogurt/milk<br>
-                        • Small handful nuts<br>
-                        OR<br>
-                        • 2-3 boiled eggs
-                        <div class="macros">~200 cal | 20g protein | 15g carbs | 8g fat</div>
-                    </div>
+            <div class="meal-card">
+                <h3>7:00 AM - BREAKFAST</h3>
+                <div class="meal-option">
+                    <strong>Traditional Filipino:</strong><br>
+                    • 3 eggs (scrambled/boiled)<br>
+                    • 1.5 cups rice<br>
+                    • 1 banana<br>
+                    • Coffee/tea
+                    <div class="macros">~550 cal | 30g protein | 65g carbs | 18g fat</div>
                 </div>
             </div>
 
-            <div class="card">
-                <h2>🥩 Best Filipino Protein Sources</h2>
-                <div class="protein-list">
-                    <div class="food-item">🥚 Eggs<br><small>Cheapest!</small></div>
-                    <div class="food-item">🍗 Chicken<br><small>Breast/Inasal</small></div>
-                    <div class="food-item">🐟 Bangus<br><small>Tilapia/Tuna</small></div>
-                    <div class="food-item">🥛 Milk<br><small>Yogurt</small></div>
-                    <div class="food-item">🥩 Lean Beef<br><small>Tapa</small></div>
-                    <div class="food-item">🥜 Peanut Butter<br><small>Natural</small></div>
+            <div class="meal-card">
+                <h3>10:00 AM - SNACK</h3>
+                <div class="meal-option">
+                    • 1 cup yogurt<br>
+                    • 20-25 pieces nuts<br>
+                    <strong>OR</strong><br>
+                    • Protein shake + 1 fruit
+                    <div class="macros">~300 cal | 20g protein | 25g carbs | 12g fat</div>
                 </div>
             </div>
 
-            <div class="card">
-                <h2>🍚 Best Carb Sources</h2>
-                <div class="food-list">
-                    <div class="food-item">🍚 Brown Rice<br><small>Best option</small></div>
-                    <div class="food-item">🍠 Kamote<br><small>Excellent!</small></div>
-                    <div class="food-item">🥣 Oatmeal<br><small>Great breakfast</small></div>
-                    <div class="food-item">🍌 Banana<br><small>Quick energy</small></div>
-                    <div class="food-item">🍞 Pandesal<br><small>Filipino staple</small></div>
-                    <div class="food-item">🥭 Fruits<br><small>Mango/Papaya</small></div>
+            <div class="meal-card">
+                <h3>12:30 PM - LUNCH (Biggest Meal)</h3>
+                <div class="meal-option">
+                    • 1.5-2 cups rice<br>
+                    • 150-200g grilled chicken/fish<br>
+                    • 1 cup vegetables (kangkong, sitaw)<br>
+                    • 1 piece fruit
+                    <div class="macros">~700 cal | 55g protein | 85g carbs | 15g fat</div>
+                </div>
+            </div>
+
+            <div class="meal-card">
+                <h3>3:30 PM - PRE-WORKOUT</h3>
+                <div class="meal-option">
+                    <strong>1-1.5 hours before gym:</strong><br>
+                    • 2 pandesal + peanut butter<br>
+                    • 1 banana<br>
+                    <strong>OR</strong><br>
+                    • 1 cup rice + 1-2 eggs
+                    <div class="macros">~350 cal | 12g protein | 55g carbs | 10g fat</div>
+                </div>
+            </div>
+
+            <div class="meal-card post-workout">
+                <h3>6:30 PM - POST-WORKOUT ⚡</h3>
+                <div class="meal-option">
+                    <strong>WITHIN 1 HOUR AFTER GYM!</strong><br>
+                    • Protein shake (25-30g protein)<br>
+                    • 1-2 bananas<br>
+                    <strong>OR</strong><br>
+                    • Full meal: Rice + protein + veggies
+                    <div class="macros">~350 cal | 30g protein | 50g carbs | 5g fat</div>
+                </div>
+            </div>
+
+            <div class="meal-card">
+                <h3>8:30 PM - DINNER</h3>
+                <div class="meal-option">
+                    • 1-1.5 cups rice<br>
+                    • 150g protein (chicken/fish/meat)<br>
+                    • 1 cup vegetables<br>
+                    • Optional: light soup
+                    <div class="macros">~600 cal | 45g protein | 65g carbs | 18g fat</div>
+                </div>
+            </div>
+
+            <h3 class="section-header">🥩 Best Protein Sources</h3>
+            <div class="food-grid">
+                <div class="food-item">
+                    <span class="emoji">🥚</span>
+                    <strong>Eggs</strong>
+                    <small>Cheapest!</small>
+                </div>
+                <div class="food-item">
+                    <span class="emoji">🍗</span>
+                    <strong>Chicken</strong>
+                    <small>Breast/Inasal</small>
+                </div>
+                <div class="food-item">
+                    <span class="emoji">🐟</span>
+                    <strong>Bangus</strong>
+                    <small>Tilapia/Tuna</small>
+                </div>
+                <div class="food-item">
+                    <span class="emoji">🥛</span>
+                    <strong>Milk</strong>
+                    <small>Yogurt</small>
+                </div>
+            </div>
+
+            <h3 class="section-header">🍚 Best Carb Sources</h3>
+            <div class="food-grid">
+                <div class="food-item">
+                    <span class="emoji">🍚</span>
+                    <strong>Brown Rice</strong>
+                    <small>Best option</small>
+                </div>
+                <div class="food-item">
+                    <span class="emoji">🍠</span>
+                    <strong>Kamote</strong>
+                    <small>Excellent!</small>
+                </div>
+                <div class="food-item">
+                    <span class="emoji">🥣</span>
+                    <strong>Oatmeal</strong>
+                    <small>Breakfast</small>
+                </div>
+                <div class="food-item">
+                    <span class="emoji">🍌</span>
+                    <strong>Banana</strong>
+                    <small>Quick energy</small>
                 </div>
             </div>
 
             <div class="info-box">
-                <strong>💧 Hydration Goal:</strong> 3-4 liters of water daily!<br>
-                <ul style="margin-left: 20px; margin-top: 10px;">
+                <strong>💧 Hydration: 3-4 Liters Daily</strong>
+                <ul style="margin-left: 20px; margin-top: 8px;">
                     <li>Upon waking: 1-2 glasses</li>
                     <li>Before meals: 1 glass</li>
                     <li>During workout: Sip frequently</li>
@@ -834,36 +1220,34 @@
             </div>
 
             <div class="warning-box">
-                <strong>⚠️ Foods to LIMIT (not banned!):</strong><br>
+                <strong>⚠️ Foods to LIMIT</strong>
                 Too much fried foods • Soft drinks • Junk food • Fast food (once/week max) • Excessive alcohol
             </div>
 
             <div class="success-box">
-                <strong>✅ 80/20 Rule:</strong> Eat clean 80% of the time, enjoy treats 20%!
+                <strong>✅ 80/20 Rule</strong>
+                Eat clean 80% of the time, enjoy treats 20%! One cheat meal per week is perfectly fine.
             </div>
         </div>
 
-        <!-- Progress Tab -->
+        <!-- PROGRESS TAB -->
         <div id="progress-tab" class="tab-content">
             <div class="card">
-                <h2>📈 Track Your Journey</h2>
-                <div class="info-box">
-                    <strong>Week 1 Checklist:</strong>
-                    <ul class="checklist" style="margin-top: 10px;">
-                        <li>Complete all 5 workout days</li>
-                        <li>Learn proper machine setup</li>
-                        <li>Hit 140g+ protein daily</li>
-                        <li>Drink 3L+ water daily</li>
-                        <li>Get 7-9 hours sleep</li>
-                        <li>Take starting measurements</li>
-                        <li>Take progress photos</li>
-                        <li>Download BeFit app</li>
-                    </ul>
-                </div>
+                <h2 class="card-title"><span class="emoji">✅</span> Week 1 Checklist</h2>
+                <ul class="checklist">
+                    <li>Complete all 5 workout days</li>
+                    <li>Learn proper machine setup</li>
+                    <li>Hit 140g+ protein daily</li>
+                    <li>Drink 3L+ water daily</li>
+                    <li>Get 7-9 hours sleep</li>
+                    <li>Take starting measurements</li>
+                    <li>Take progress photos</li>
+                    <li>Download BeFit app</li>
+                </ul>
             </div>
 
             <div class="card">
-                <h2>📊 Monthly Assessments</h2>
+                <h2 class="card-title"><span class="emoji">📏</span> Track Measurements</h2>
                 <div class="exercise">
                     <strong>Week 1 Baseline:</strong>
                     <ul>
@@ -874,62 +1258,44 @@
                         <li>Legs: ___ cm</li>
                     </ul>
                 </div>
-                <div class="exercise">
-                    <strong>Week 4 Check-in:</strong>
-                    <ul>
-                        <li>Weight: ___ kg</li>
-                        <li>Can you lift heavier?</li>
-                        <li>How's your energy?</li>
-                        <li>How do you feel?</li>
-                    </ul>
-                </div>
-                <div class="exercise">
-                    <strong>Week 8 Check-in:</strong>
-                    <ul>
-                        <li>Weight: ___ kg</li>
-                        <li>Compare measurements</li>
-                        <li>Compare photos</li>
-                        <li>Cardio endurance improved?</li>
-                    </ul>
-                </div>
-                <div class="exercise">
-                    <strong>Week 12 Final:</strong>
-                    <ul>
-                        <li>Weight: ___ kg</li>
-                        <li>Final measurements</li>
-                        <li>Final photos</li>
-                        <li>Celebrate your progress!</li>
-                    </ul>
+                <div class="info-box">
+                    <strong>💡 Measurement Tips</strong>
+                    • Measure same time each week (morning, before eating)<br>
+                    • Use same measuring tape<br>
+                    • Take photos: front, side, back<br>
+                    • Don't obsess - progress takes time!
                 </div>
             </div>
 
             <div class="success-box">
-                <strong>💪 Remember:</strong>
-                <ul style="margin-left: 20px; margin-top: 10px;">
-                    <li><strong>Week 1-2 will be hardest</strong> - Your body is adapting</li>
-                    <li><strong>Soreness is normal</strong> - DOMS peaks day 2-3</li>
-                    <li><strong>Don't compare yourself</strong> - Everyone started somewhere</li>
-                    <li><strong>Celebrate small wins</strong> - Every workout is a victory!</li>
+                <strong>💪 Remember</strong>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li><strong>Week 1-2 hardest</strong> - Body is adapting</li>
+                    <li><strong>Soreness normal</strong> - DOMS peaks day 2-3</li>
+                    <li><strong>Don't compare</strong> - Focus on your journey</li>
+                    <li><strong>Small wins count</strong> - Every workout is progress!</li>
                 </ul>
             </div>
         </div>
 
-        <!-- Tips Tab -->
+        <!-- TIPS TAB -->
         <div id="tips-tab" class="tab-content">
             <div class="card">
-                <h2>💡 Essential Tips for Beginners</h2>
+                <h2 class="card-title"><span class="emoji">💡</span> Essential Tips</h2>
                 
-                <h3>🏋️ Form & Safety</h3>
                 <div class="info-box">
-                    • <strong>Always warm up</strong> - Prevents injuries<br>
-                    • <strong>Start light</strong> - Focus on form, not ego<br>
-                    • <strong>Breathe properly</strong> - Exhale on effort<br>
-                    • <strong>Full range of motion</strong> - Don't cut short<br>
-                    • <strong>Ask for help</strong> - Staff are there for you!
+                    <strong>🏋️ Form & Safety</strong>
+                    <ul style="margin-left: 20px; margin-top: 8px;">
+                        <li>Always warm up - prevents injuries</li>
+                        <li>Start LIGHT - focus on form first!</li>
+                        <li>Breathe: Exhale on effort, inhale on release</li>
+                        <li>Full range of motion - don't cut short</li>
+                        <li>Ask staff for help - they're there for you!</li>
+                    </ul>
                 </div>
 
-                <h3>⚡ At BeFit Philippines</h3>
                 <div class="success-box">
+                    <strong>⚡ At BeFit Philippines</strong>
                     • Ask staff for equipment demos<br>
                     • Watch instructional stickers on machines<br>
                     • Use BeFit app to book classes<br>
@@ -937,65 +1303,55 @@
                     • 24/7 access - train anytime!
                 </div>
 
-                <h3>🎯 What to Bring</h3>
+                <div class="warning-box">
+                    <strong>🎒 What to Bring</strong>
+                    ✓ Gym clothes (breathable)<br>
+                    ✓ Athletic shoes<br>
+                    ✓ Towel (wipe equipment after use)<br>
+                    ✓ Water bottle<br>
+                    ✓ Earphones (optional)<br>
+                    ✓ Lock for locker
+                </div>
+
                 <div class="exercise">
+                    <strong>😰 Dealing with Soreness (DOMS)</strong>
                     <ul>
-                        <li>Gym clothes (breathable)</li>
-                        <li>Athletic shoes</li>
-                        <li>Towel (wipe equipment after use)</li>
-                        <li>Water bottle (stay hydrated)</li>
-                        <li>Earphones (optional)</li>
-                        <li>Lock (for locker)</li>
+                        <li>Peaks 24-72 hours after workout</li>
+                        <li>Keep moving - light activity helps</li>
+                        <li>Stretch & foam roll daily</li>
+                        <li>Stay hydrated - flush out toxins</li>
+                        <li>Get enough sleep - muscles grow during rest</li>
                     </ul>
                 </div>
 
-                <h3>💊 Supplements (Optional)</h3>
-                <div class="meal-card">
-                    <h3>Most Helpful:</h3>
-                    <div class="meal-option">
-                        <strong>1. Whey Protein Powder</strong><br>
-                        ₱1,500-₱3,000 per 5lbs<br>
-                        Makes hitting protein easy!
-                    </div>
-                    <div class="meal-option">
-                        <strong>2. Creatine Monohydrate</strong><br>
-                        ₱800-₱1,500<br>
-                        5g daily - helps strength
-                    </div>
-                    <div class="meal-option">
-                        <strong>Where to buy:</strong><br>
-                        Lazada/Shopee (cheapest)<br>
-                        The Healthy Choice, GNC
-                    </div>
-                </div>
-
-                <h3>😰 Dealing with Soreness</h3>
-                <div class="warning-box">
-                    • <strong>DOMS</strong> (Delayed Onset Muscle Soreness) is normal<br>
-                    • Peaks 24-72 hours after workout<br>
-                    • <strong>Keep moving</strong> - Light activity helps<br>
-                    • <strong>Stretch & foam roll</strong> - Improves recovery<br>
-                    • <strong>Stay hydrated</strong> - Flush out toxins<br>
-                    • <strong>Get enough sleep</strong> - Muscles grow during rest
-                </div>
-
-                <h3>🚀 Progression Strategy</h3>
                 <div class="info-box">
+                    <strong>📈 Progression Strategy</strong>
                     <strong>Weeks 1-4:</strong> Learn form, light weights<br>
                     <strong>Weeks 5-8:</strong> Increase weight by 5-10%<br>
-                    <strong>Weeks 9-12:</strong> Add more intensity<br>
-                    <br>
+                    <strong>Weeks 9-12:</strong> Add more intensity<br><br>
                     <strong>When to increase weight:</strong><br>
-                    When you can complete all sets/reps with good form easily
+                    When you can complete all sets/reps with perfect form and it feels too easy.
+                </div>
+            </div>
+
+            <div class="meal-card">
+                <h3>💊 Supplements (Optional)</h3>
+                <div class="meal-option">
+                    <strong>Most Helpful:</strong><br>
+                    <strong>1. Whey Protein</strong> - ₱1,500-₱3,000<br>
+                    Makes hitting protein goals easier<br><br>
+                    <strong>2. Creatine</strong> - ₱800-₱1,500<br>
+                    5g daily - helps with strength<br><br>
+                    <strong>Where to buy:</strong><br>
+                    Lazada/Shopee (cheapest) or The Healthy Choice, GNC
                 </div>
             </div>
 
             <div class="success-box">
-                <strong>🎯 Your Goals Reminder:</strong><br>
+                <strong>🎯 Your Goals Reminder</strong>
                 ✓ Build muscle<br>
                 ✓ Improve endurance/cardio<br>
-                ✓ General fitness/health<br>
-                <br>
+                ✓ General fitness/health<br><br>
                 <strong>You got this! 💪</strong>
             </div>
         </div>
@@ -1027,44 +1383,43 @@
     <script>
         // Tab switching
         function switchTab(tabName) {
-            // Hide all tabs
             document.querySelectorAll('.tab-content').forEach(tab => {
                 tab.classList.remove('active');
             });
             
-            // Remove active from all nav items
             document.querySelectorAll('.nav-item').forEach(item => {
                 item.classList.remove('active');
             });
             
-            // Show selected tab
             document.getElementById(tabName + '-tab').classList.add('active');
-            
-            // Add active to selected nav item
             event.currentTarget.classList.add('active');
             
-            // Scroll to top
-            window.scrollTo(0, 0);
+            window.scrollTo({top: 0, behavior: 'smooth'});
         }
 
-        // Accordion toggle
-        function toggleAccordion(id) {
+        // Workout accordion toggle
+        function toggleWorkout(id) {
             const content = document.getElementById(id);
+            const button = event.currentTarget;
+            
             content.classList.toggle('active');
+            button.classList.toggle('expanded');
         }
 
         // Checklist functionality
-        document.querySelectorAll('.checklist li').forEach(item => {
-            item.addEventListener('click', function() {
-                this.classList.toggle('checked');
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.checklist li')) {
+                e.target.closest('.checklist li').classList.toggle('checked');
                 updateProgress();
                 saveProgress();
-            });
+            }
         });
 
         // Update progress bar
         function updateProgress() {
             const checklist = document.getElementById('weekly-checklist');
+            if (!checklist) return;
+            
             const items = checklist.querySelectorAll('li');
             const checkedItems = checklist.querySelectorAll('li.checked');
             const percentage = Math.round((checkedItems.length / items.length) * 100);
@@ -1074,7 +1429,7 @@
             progressBar.textContent = percentage + '%';
         }
 
-        // Get current day workout
+        // Get today's workout
         function getTodayWorkout() {
             const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
             const today = new Date().getDay();
@@ -1084,63 +1439,73 @@
                 'monday': {
                     title: 'Upper Body + Light Cardio',
                     emoji: '💪',
-                    duration: '60-70 minutes'
+                    duration: '60-70 minutes',
+                    description: '6 exercises focusing on chest, back, shoulders, and arms'
                 },
                 'tuesday': {
                     title: 'Lower Body + Core',
                     emoji: '🦵',
-                    duration: '60-70 minutes'
+                    duration: '60-70 minutes',
+                    description: '6 leg exercises plus core circuit'
                 },
                 'wednesday': {
                     title: 'Cardio & Conditioning',
                     emoji: '🏃',
-                    duration: '60 minutes'
+                    duration: '60 minutes',
+                    description: '40-45 min cardio intervals + core work'
                 },
                 'thursday': {
                     title: 'Full Body Strength',
                     emoji: '🏋️',
-                    duration: '60-70 minutes'
+                    duration: '60-70 minutes',
+                    description: '7 exercises hitting all major muscle groups'
                 },
                 'friday': {
                     title: 'Upper Body + Core + Cardio',
                     emoji: '💪',
-                    duration: '70-75 minutes'
+                    duration: '70-75 minutes',
+                    description: 'Complete upper body workout with cardio finisher'
                 },
                 'saturday': {
                     title: 'REST DAY',
                     emoji: '😴',
-                    duration: 'Recovery time!'
+                    duration: 'Recovery time!',
+                    description: 'Muscles grow during rest. Light walking or stretching optional.'
                 },
                 'sunday': {
                     title: 'REST DAY',
                     emoji: '😴',
-                    duration: 'Recovery time!'
+                    duration: 'Recovery time!',
+                    description: 'Muscles grow during rest. Light walking or stretching optional.'
                 }
             };
             
             const workout = workouts[dayName];
-            const container = document.getElementById('today-workout');
+            const container = document.getElementById('today-workout-container');
             
             if (dayName === 'saturday' || dayName === 'sunday') {
                 container.innerHTML = `
-                    <div class="workout-day" style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);">
-                        <h3>${workout.emoji} ${workout.title}</h3>
+                    <div class="today-card rest-card">
+                        <span class="emoji">${workout.emoji}</span>
+                        <h3>${workout.title}</h3>
                         <p>${workout.duration}</p>
-                        <p style="margin-top: 10px;">Muscles grow during rest. Use this time to recover, stretch, or do light walking!</p>
+                        <p style="margin-top: 12px;">${workout.description}</p>
                     </div>
                 `;
             } else {
                 container.innerHTML = `
-                    <div class="workout-day" onclick="switchTab('workout'); setTimeout(() => toggleAccordion('${dayName}'), 300);">
-                        <h3>${workout.emoji} ${workout.title}</h3>
+                    <div class="today-card" onclick="switchTab('workout'); setTimeout(() => toggleWorkout('${dayName}'), 300);">
+                        <span class="emoji">${workout.emoji}</span>
+                        <h3>${workout.title}</h3>
                         <p>${workout.duration}</p>
-                        <p style="margin-top: 10px;">Tap to view full workout details</p>
+                        <p style="margin-top: 12px;">${workout.description}</p>
+                        <p style="margin-top: 12px; font-weight: 600;">👆 Tap to view full workout details</p>
                     </div>
                 `;
             }
         }
 
-        // Save progress to localStorage
+        // Save/Load progress
         function saveProgress() {
             const checkedItems = [];
             document.querySelectorAll('#weekly-checklist li.checked').forEach(item => {
@@ -1149,7 +1514,6 @@
             localStorage.setItem('workoutProgress', JSON.stringify(checkedItems));
         }
 
-        // Load progress from localStorage
         function loadProgress() {
             const saved = localStorage.getItem('workoutProgress');
             if (saved) {
@@ -1166,12 +1530,20 @@
         getTodayWorkout();
         loadProgress();
 
-        // Add install prompt for PWA
-        let deferredPrompt;
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-        });
+        // Prevent pull-to-refresh interfering with scrolling
+        let touchStartY = 0;
+        document.addEventListener('touchstart', function(e) {
+            touchStartY = e.touches[0].clientY;
+        }, {passive: true});
+
+        document.addEventListener('touchmove', function(e) {
+            const touchY = e.touches[0].clientY;
+            const touchDiff = touchY - touchStartY;
+            
+            if (touchDiff > 0 && window.scrollY === 0) {
+                e.preventDefault();
+            }
+        }, {passive: false});
     </script>
 </body>
 </html>
