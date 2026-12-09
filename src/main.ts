@@ -14,13 +14,6 @@ interface WorkoutSchedule {
   [key: string]: Workout;
 }
 
-interface ChallengeData {
-  startDate: Date;
-  currentDay: number;
-  completedDays: number[];
-  streak: number;
-}
-
 // Constants
 const CHALLENGE_START_DATE = new Date('2026-12-02T00:00:00');
 const DAYS_OF_WEEK = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
@@ -29,34 +22,34 @@ const REST_DAYS = ['friday', 'saturday'];
 // Workout Schedule
 const WORKOUT_SCHEDULE: WorkoutSchedule = {
   sunday: {
-    title: 'Upper Body + Light Cardio',
-    emoji: '💪',
-    duration: '60-70 minutes',
-    description: '6 exercises focusing on chest, back, shoulders, and arms'
-  },
-  monday: {
-    title: 'Lower Body + Core',
-    emoji: '🦵',
-    duration: '60-70 minutes',
-    description: '6 leg exercises plus core circuit'
-  },
-  tuesday: {
-    title: 'Cardio & Conditioning',
-    emoji: '🏃',
-    duration: '60 minutes',
-    description: '40-45 min cardio intervals + core work'
-  },
-  wednesday: {
-    title: 'Full Body Strength',
-    emoji: '🏋️',
-    duration: '60-70 minutes',
-    description: '7 exercises hitting all major muscle groups'
-  },
-  thursday: {
-    title: 'Upper Body + Core + Cardio',
+    title: 'Upper Body + Abs',
     emoji: '💪',
     duration: '70-75 minutes',
-    description: 'Complete upper body workout with cardio finisher'
+    description: '6 exercises focusing on chest, back, shoulders, arms + ab finisher'
+  },
+  monday: {
+    title: 'Lower Body + Abs',
+    emoji: '🦵',
+    duration: '70-75 minutes',
+    description: '6 leg exercises plus ab circuit'
+  },
+  tuesday: {
+    title: 'Cardio + Abs',
+    emoji: '🏃',
+    duration: '65-70 minutes',
+    description: '40-45 min cardio intervals + extended ab work'
+  },
+  wednesday: {
+    title: 'Full Body + Abs',
+    emoji: '🏋️',
+    duration: '70-75 minutes',
+    description: '7 exercises hitting all major muscle groups + ab finisher'
+  },
+  thursday: {
+    title: 'Upper Body + Abs',
+    emoji: '💪',
+    duration: '75-80 minutes',
+    description: 'Complete upper body workout + ab finisher + cardio'
   },
   friday: {
     title: 'REST DAY',
