@@ -763,11 +763,11 @@
                     </div>
                 </div>
                 <ul class="checklist" id="weekly-checklist">
-                    <li data-day="monday">Monday - Upper Body</li>
-                    <li data-day="tuesday">Tuesday - Lower Body</li>
-                    <li data-day="wednesday">Wednesday - Cardio</li>
-                    <li data-day="thursday">Thursday - Full Body</li>
-                    <li data-day="friday">Friday - Upper Body</li>
+                    <li data-day="sunday">Sunday - Upper Body</li>
+                    <li data-day="monday">Monday - Lower Body</li>
+                    <li data-day="tuesday">Tuesday - Cardio</li>
+                    <li data-day="wednesday">Wednesday - Full Body</li>
+                    <li data-day="thursday">Thursday - Upper Body</li>
                 </ul>
             </div>
 
@@ -786,9 +786,12 @@
         <div id="workout-tab" class="tab-content">
             <div class="card">
                 <h2 class="card-title"><span class="emoji">🏋️</span> Training Schedule</h2>
-                <p style="color: var(--text-light); margin-bottom: 20px;"><strong>Phase:</strong> Foundation (Weeks 1-4) • <strong>Focus:</strong> Learning proper form</p>
+                <p style="color: var(--text-light); margin-bottom: 20px;">
+                    <strong>Your Schedule:</strong> Sunday-Thursday Workouts • Friday-Saturday REST<br>
+                    <strong>Phase:</strong> Foundation (Weeks 1-4) • <strong>Focus:</strong> Learning proper form
+                </p>
 
-                <!-- MONDAY -->
+                <!-- SUNDAY -->
                 <div class="workout-day" onclick="toggleWorkout('monday')">
                     <span class="expand-icon">▼</span>
                     <h3>MONDAY - Upper Body</h3>
@@ -911,13 +914,13 @@
                     </div>
                 </div>
 
-                <!-- TUESDAY -->
-                <div class="workout-day" onclick="toggleWorkout('tuesday')">
+                <!-- MONDAY -->
+                <div class="workout-day" onclick="toggleWorkout('monday')">
                     <span class="expand-icon">▼</span>
-                    <h3>TUESDAY - Lower Body</h3>
+                    <h3>MONDAY - Lower Body</h3>
                     <p>6 exercises + core • 60-70 minutes</p>
                 </div>
-                <div id="tuesday" class="accordion-content">
+                <div id="monday" class="accordion-content">
                     <div class="info-box" style="margin-top: 12px;">
                         <strong>🔥 Warm-up (10 min)</strong>
                         <div style="margin-top: 8px;">
@@ -1033,13 +1036,13 @@
                     </div>
                 </div>
 
-                <!-- WEDNESDAY -->
-                <div class="workout-day" onclick="toggleWorkout('wednesday')">
+                <!-- TUESDAY -->
+                <div class="workout-day" onclick="toggleWorkout('tuesday')">
                     <span class="expand-icon">▼</span>
-                    <h3>WEDNESDAY - Cardio Day</h3>
+                    <h3>TUESDAY - Cardio Day</h3>
                     <p>40-45 min cardio + core • 60 minutes</p>
                 </div>
-                <div id="wednesday" class="accordion-content">
+                <div id="tuesday" class="accordion-content">
                     <div class="info-box" style="margin-top: 12px;">
                         <strong>🏃 Cardio Session (40-45 min total)</strong>
                         <div style="margin-top: 8px;">
@@ -1086,13 +1089,13 @@
                     </div>
                 </div>
 
-                <!-- THURSDAY -->
-                <div class="workout-day" onclick="toggleWorkout('thursday')">
+                <!-- WEDNESDAY -->
+                <div class="workout-day" onclick="toggleWorkout('wednesday')">
                     <span class="expand-icon">▼</span>
-                    <h3>THURSDAY - Full Body</h3>
+                    <h3>WEDNESDAY - Full Body</h3>
                     <p>7 exercises • 60-70 minutes</p>
                 </div>
-                <div id="thursday" class="accordion-content">
+                <div id="wednesday" class="accordion-content">
                     <div class="info-box" style="margin-top: 12px;">
                         <strong>🔥 Warm-up (10 min)</strong>
                         <div style="margin-top: 8px;">
@@ -1170,13 +1173,13 @@
                     </div>
                 </div>
 
-                <!-- FRIDAY -->
-                <div class="workout-day" onclick="toggleWorkout('friday')">
+                <!-- THURSDAY -->
+                <div class="workout-day" onclick="toggleWorkout('thursday')">
                     <span class="expand-icon">▼</span>
-                    <h3>FRIDAY - Upper Body</h3>
+                    <h3>THURSDAY - Upper Body</h3>
                     <p>6 exercises + core + cardio • 70-75 min</p>
                 </div>
-                <div id="friday" class="accordion-content">
+                <div id="thursday" class="accordion-content">
                     <div class="info-box" style="margin-top: 12px;">
                         <strong>🔥 Warm-up (10 min)</strong>
                         <div style="margin-top: 8px;">
@@ -1264,7 +1267,7 @@
 
             <div class="warning-box">
                 <strong>📅 Weekend = REST!</strong><br>
-                Your muscles grow during recovery. Saturday & Sunday are rest days. Optional: light walking or stretching.
+                Your schedule: <strong>Friday & Saturday are REST days.</strong> Your muscles grow during recovery. Optional: light walking or stretching.
             </div>
 
             <div class="info-box">
@@ -1742,43 +1745,43 @@
             const dayName = days[today];
             
             const workouts = {
-                'monday': {
+                'sunday': {
                     title: 'Upper Body + Light Cardio',
                     emoji: '💪',
                     duration: '60-70 minutes',
                     description: '6 exercises focusing on chest, back, shoulders, and arms'
                 },
-                'tuesday': {
+                'monday': {
                     title: 'Lower Body + Core',
                     emoji: '🦵',
                     duration: '60-70 minutes',
                     description: '6 leg exercises plus core circuit'
                 },
-                'wednesday': {
+                'tuesday': {
                     title: 'Cardio & Conditioning',
                     emoji: '🏃',
                     duration: '60 minutes',
                     description: '40-45 min cardio intervals + core work'
                 },
-                'thursday': {
+                'wednesday': {
                     title: 'Full Body Strength',
                     emoji: '🏋️',
                     duration: '60-70 minutes',
                     description: '7 exercises hitting all major muscle groups'
                 },
-                'friday': {
+                'thursday': {
                     title: 'Upper Body + Core + Cardio',
                     emoji: '💪',
                     duration: '70-75 minutes',
                     description: 'Complete upper body workout with cardio finisher'
                 },
-                'saturday': {
+                'friday': {
                     title: 'REST DAY',
                     emoji: '😴',
                     duration: 'Recovery time!',
                     description: 'Muscles grow during rest. Light walking or stretching optional.'
                 },
-                'sunday': {
+                'saturday': {
                     title: 'REST DAY',
                     emoji: '😴',
                     duration: 'Recovery time!',
@@ -1789,7 +1792,7 @@
             const workout = workouts[dayName];
             const container = document.getElementById('today-workout-container');
             
-            if (dayName === 'saturday' || dayName === 'sunday') {
+            if (dayName === 'friday' || dayName === 'saturday') {
                 container.innerHTML = `
                     <div class="today-card rest-card">
                         <span class="emoji">${workout.emoji}</span>

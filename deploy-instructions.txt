@@ -1,0 +1,62 @@
+GitHub Deployment Instructions for BeFit Training Website
+==========================================================
+
+STEP 1: Create GitHub Repository
+---------------------------------
+1. Go to https://github.com and log in
+2. Click "+" icon (top right) → "New repository"
+3. Repository name: befit-training
+4. Make it PUBLIC (required for free GitHub Pages)
+5. Don't initialize with README
+6. Click "Create repository"
+
+STEP 2: Get Your Repository URL
+--------------------------------
+After creating, GitHub will show your repo URL like:
+https://github.com/YOUR-USERNAME/befit-training.git
+
+Replace YOUR-USERNAME with your actual GitHub username.
+
+STEP 3: Push Your Code (Run these commands in PowerShell)
+----------------------------------------------------------
+cd c:\Users\charvin.penaverde\Desktop\befit
+
+git branch -M main
+
+git remote add origin https://github.com/YOUR-USERNAME/befit-training.git
+
+git push -u origin main
+
+(Replace YOUR-USERNAME with your actual GitHub username)
+
+STEP 4: Enable GitHub Pages
+----------------------------
+1. Go to your repository on GitHub
+2. Click "Settings" tab
+3. Scroll down and click "Pages" in the left sidebar
+4. Under "Source", select:
+   - Branch: main
+   - Folder: / (root)
+5. Click "Save"
+
+STEP 5: Access Your Website
+----------------------------
+Wait 1-2 minutes, then visit:
+https://YOUR-USERNAME.github.io/befit-training/
+
+Replace YOUR-USERNAME with your actual GitHub username.
+
+Your website will be live and accessible from anywhere! 🎉
+
+NOTES:
+------
+- If you need to update the website later:
+  1. Edit index.html
+  2. Run: git add index.html
+  3. Run: git commit -m "Update website"
+  4. Run: git push
+  5. Changes will appear online in 1-2 minutes
+
+- The website works on any device with internet
+- Share the URL with friends!
+- Bookmark it on your phone for easy access at the gym
