@@ -42,42 +42,73 @@
 
 ## 💻 Technology Stack
 
-- **Frontend:** HTML5, CSS3, JavaScript
-- **TypeScript:** Type-safe code organization (`src/main.ts`)
-- **Build Tool:** Vite (for future development)
+- **Frontend:** HTML5, CSS3
+- **Language:** TypeScript (compiled to JavaScript)
+- **Build Tool:** Vite
+- **CI/CD:** GitHub Actions (automated deployment)
 - **Hosting:** GitHub Pages
 - **Design:** Mobile-first, responsive design
 
-## 🛠️ Development Setup (Optional)
+## 🛠️ Development Setup
 
-If you want to run the TypeScript build:
+### Local Development:
 
 ```bash
+# Clone the repository
+git clone https://github.com/mntre/training-befit.git
+cd training-befit
+
 # Install dependencies
 npm install
 
-# Start development server
+# Start development server (http://localhost:5173)
 npm run dev
 
 # Build for production
 npm run build
+
+# Preview production build
+npm run preview
 ```
 
-**Note:** The current `index.html` works standalone without building. TypeScript is optional for enhanced development.
+### TypeScript Benefits:
+- ✅ Type safety prevents runtime errors
+- ✅ Better IDE autocomplete and IntelliSense
+- ✅ Cleaner, more maintainable code
+- ✅ Class-based architecture for better organization
+- ✅ Compile-time error catching
+
+## 🚀 Deployment
+
+The project uses GitHub Actions for automated deployment:
+
+1. Push code to `main` branch
+2. GitHub Actions automatically:
+   - Installs dependencies
+   - Runs TypeScript compiler
+   - Builds with Vite
+   - Deploys to GitHub Pages
+3. Live in 2-3 minutes!
+
+No manual build steps needed!
 
 ## 📂 Project Structure
 
 ```
 befit/
-├── index.html              # Main app (works standalone)
+├── .github/
+│   └── workflows/
+│       └── deploy.yml         # GitHub Actions CI/CD
 ├── src/
-│   └── main.ts            # TypeScript source (optional)
-├── MY_TRAINING_PROGRAM.md  # Full training guide
-├── NUTRITION_GUIDE.md      # Nutrition information
-├── package.json            # NPM configuration
-├── tsconfig.json           # TypeScript config
-├── vite.config.ts          # Vite config
-└── README.md               # This file
+│   └── main.ts               # TypeScript source code
+├── dist/                     # Build output (generated)
+├── index.html                # Main HTML entry point
+├── MY_TRAINING_PROGRAM.md    # Full training guide
+├── NUTRITION_GUIDE.md        # Nutrition information
+├── package.json              # NPM configuration
+├── tsconfig.json             # TypeScript config
+├── vite.config.ts            # Vite build config
+└── README.md                 # This file
 ```
 
 ## 📱 Mobile Installation
