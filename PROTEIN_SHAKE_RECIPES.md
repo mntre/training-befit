@@ -1,12 +1,14 @@
-# 🥤 Protein Shake Recipes - 400ml Blender
+# 🥤 Natural Protein Smoothie Recipes - 400ml Blender
+
+**NO WHEY PROTEIN POWDER NEEDED!**
 
 **Your Ingredients:**
-- Whey protein powder
 - Banana
-- Chia seeds
-- Yogurt
-- Rolled oats
+- Greek yogurt / Plain yogurt
 - Milk
+- Peanut butter
+- Chia seeds
+- Rolled oats
 - Cocoa powder
 - Ice
 
@@ -14,65 +16,67 @@
 
 ---
 
-## 🏆 Recipe 1 - Banana Chocolate (BEST POST-WORKOUT)
+## 🏆 Recipe 1 - Ultimate Recovery (BEST POST-WORKOUT)
 
 **Perfect for: Immediate post-workout recovery**
 
 ### Ingredients:
-- 1 scoop whey protein (30g)
-- 1 medium banana
-- 200ml milk
-- 1 tbsp cocoa powder (optional for chocolate flavor)
-- 100ml water
+- 1 banana
+- 1 cup Greek yogurt (125ml) - HIGH PROTEIN!
+- 150ml milk
+- 2 tbsp peanut butter
+- 1 tbsp chia seeds
+- 1 tbsp rolled oats
 - 4-5 ice cubes
 
 ### Instructions:
-1. Add milk and water first
-2. Add protein powder and cocoa
-3. Break banana into chunks, add
-4. Add ice cubes last
-5. Blend 20-30 seconds
+1. Add milk and yogurt first
+2. Add peanut butter
+3. Add chia seeds and oats
+4. Break banana into chunks, add
+5. Add ice cubes last
+6. Blend 30-40 seconds
 
 ### Volume: ~380ml ✅
-### Macros: ~400 cal | 40g protein | 48g carbs | 8g fat
+### Macros: ~550 cal | 28g protein | 65g carbs | 20g fat
 
-**Why this recipe?**
-- Fast-digesting protein
-- Quick carbs from banana
-- Chocolate flavor makes it delicious
-- Perfect 400ml size
+**Natural Protein Sources:**
+- Greek yogurt: 12-15g protein
+- Milk: 5g protein  
+- Peanut butter: 8g protein
+- Chia seeds: 2g protein
+- Oats: 1g protein
 
 ---
 
-## 💪 Recipe 2 - Power Shake (MAX CALORIES)
+## 💪 Recipe 2 - Chocolate Banana Bliss
 
-**Perfect for: Bulking/gaining weight**
+**Perfect for: Dessert-like taste, satisfying**
 
 ### Ingredients:
-- 1 scoop whey protein (30g)
-- 1/2 banana (medium)
+- 2 bananas
+- 200ml milk
 - 1/2 cup yogurt (125ml)
-- 150ml milk
-- 1 tbsp rolled oats
+- 1 tbsp cocoa powder
+- 1 tbsp peanut butter
 - 1 tsp chia seeds
-- 3-4 ice cubes
+- 4 ice cubes
 
 ### Instructions:
-1. Add milk first
-2. Add yogurt and protein powder
-3. Add oats and chia seeds
-4. Add half banana (break into chunks)
+1. Add milk and yogurt
+2. Add cocoa powder and peanut butter
+3. Add chia seeds
+4. Add banana chunks
 5. Add ice, blend 30 seconds
 
 ### Volume: ~390ml ✅
-### Macros: ~480 cal | 42g protein | 52g carbs | 12g fat
+### Macros: ~500 cal | 22g protein | 75g carbs | 16g fat
 
 **Why this recipe?**
-- Maximum calories in 400ml
-- Extra protein from yogurt
-- Fiber from oats and chia
-- Thicker, more filling
-- Great for hard gainers
+- Tastes like chocolate milkshake!
+- High carbs for energy recovery
+- Natural cocoa = antioxidants
+- No artificial powder needed
 
 ---
 
